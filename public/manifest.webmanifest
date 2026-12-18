@@ -1,0 +1,14 @@
+{
+  "name": "Mesa",
+  "short_name": "Mesa",
+  "description": "Record posture and movement observations for a visit with your care team.",
+  "display": "standalone",
+  "start_url": "/",
+  "scope": "/",
+  "background_color": "#faf9fe",
+  "theme_color": "#faf9fe",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

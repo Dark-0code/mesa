@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.tools/
+build/
+*.apk
+*.jks
+*.keystore
+public/wasm/
+reports/
+.DS_Store
+.env
+.env.*
+*.pem
+*.p12
+local.properties
