@@ -1,61 +1,56 @@
-# Mesa
+# <img src="public/icon-192.png" alt="" width="36"> Mesa
 
-Mesa is a mobile prototype for people and families who want to describe posture and movement to a care team. It includes an offline Android build and an installable web app.
+Mesa helps you describe posture and movement before a visit with a care team. Check the positions of elbows and knees in a photo, or answer seven questions about what happens during everyday activities.
 
-[Android development APK](https://github.com/Dark-0code/mesa/releases/download/v0.1.1/Mesa-Android.apk) · [Home preview](docs/mesa-mobile.png) · [Example results](docs/mesa-photo.png)
+**[Download for Android](https://github.com/Dark-0code/mesa/releases/download/v0.1.1/Mesa-Android.apk)** · [Installation help](docs/install.md) · [Illustrated walkthrough](docs/guide.md) · [Offline guide (PDF)](https://github.com/Dark-0code/mesa/releases/download/v0.1.1/Mesa-User-Guide.pdf) · [Developer setup](docs/development.md)
 
-## Try the app
+![Mesa home banner with a child and parent sharing a high five. The app helps people record what they notice for their care team.](docs/images/welcome.png)
 
-On an Android phone, open the APK to install the development build. The minimum is Android 8. Use a current Android System WebView with WebAssembly and WebGL 2 support. The app requests camera access only when you choose the camera. If the camera is unavailable, try the system image picker or guided questions.
+> [!IMPORTANT]
+> Mesa is a prototype. It cannot diagnose or rule out cerebral palsy, determine a subtype or severity, or tell when an injury occurred. Discuss concerns with a qualified clinician. [How cerebral palsy is assessed](https://www.cdc.gov/cerebral-palsy/about/index.html)
 
-1. Choose **Photo analysis**, then **Try an example photo** and **Analyse photo**. The example is a generated photograph of an adult. The app runs the same pose estimator on this example and the user's photos.
-2. Check whether the marker dots match the visible joints. The example should show one elbow as more bent, with similar knee angles. The side names describe the viewer's image, which may be mirrored. The example isn't saved.
-3. Choose **Guided questions**. Describe the side, movement, first observation, frequency and impact on everyday life. Review the summary, then save it or copy the text if useful.
-4. Open **History** to read or remove saved summaries. **Learn** covers movement patterns, developmental timing and asking for an assessment. **Devices** describes potential future work on arm support, seating and mobility.
+## Try Mesa without a personal photo
 
-## Clinical scope
+1. On **Home**, tap **Photo analysis**.
+2. Tap **Try an example photo**, then **Analyse photo**. The example uses a generated image of an adult.
+3. Check the coloured dots against the visible joints. In the example, one elbow looks more bent and the knee angles look similar. Nothing is saved.
 
-Mesa has no clinical validation. It does not diagnose or exclude cerebral palsy (CP), assign a CP subtype, estimate risk, grade severity, determine cause, date an injury or prescribe a device. The questions are observation prompts with no medical scoring. A side or joint position by itself does not identify a condition. Developmental assessment requires professional evaluation. The app distinguishes the first time a pattern was noticed from the possible timing of changes to the developing brain.
+<p align="center">
+  <a href="docs/mesa-mobile.png"><img src="docs/mesa-mobile.png" width="30%" alt="Home screen with Photo analysis and Guided questions"></a>
+  &nbsp;
+  <a href="docs/images/photo-start.png"><img src="docs/images/photo-start.png" width="30%" alt="Photo analysis screen with Try an example photo below the two photo buttons"></a>
+  &nbsp;
+  <a href="docs/images/markers.png"><img src="docs/images/markers.png" width="30%" alt="Example result showing markers over the shoulders, elbows, wrists, hips, knees and ankles"></a>
+</p>
 
-For sudden weakness, facial drooping or speech difficulty, seek emergency care immediately, including if symptoms stop. Seek prompt clinical assessment for loss of previously acquired skills. Contact a clinician for concerns regardless of any app result.
+## Choose a task
 
-The educational material draws on the [CDC overview of CP](https://www.cdc.gov/cerebral-palsy/about/index.html), [NICE assessment guidance](https://www.nice.org.uk/guidance/ng62/chapter/Recommendations), [AACPDM early detection pathway](https://www.aacpdm.org/publications/care-pathways/early-detection-of-cerebral-palsy), [NIH information on CP](https://www.ninds.nih.gov/health-information/disorders/cerebral-palsy) and [NHS guidance on sudden stroke symptoms](https://www.nhs.uk/conditions/stroke/symptoms/).
+| I want to… | Where to start |
+| --- | --- |
+| Install the app on my phone | [Android download and installation](docs/install.md#android) |
+| Use a camera or a photo from my library | [Prepare a photo and check the markers](docs/guide.md#use-your-own-photo) |
+| Describe a bent arm or both legs over time | [Work through a fictional check-in](docs/guide.md#answer-the-guided-questions) |
+| Bring a summary to an appointment | [Save, copy or delete a check-in](docs/guide.md#save-copy-or-delete-a-check-in) |
+| Explore cerebral palsy and assistive devices | [Learn and Devices](docs/guide.md#learn-and-devices) |
+| Fix a camera, model or storage issue | [Troubleshooting](docs/install.md#troubleshooting) |
 
-## On-device estimation and privacy
+## Privacy and availability
 
-- React, TypeScript and Vite run locally in a browser or Android WebView. The Android shell serves bundled resources under a virtual HTTPS origin. It has no INTERNET permission and opens external reading links in the system browser.
-- Mesa uses [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker/web_js) in image mode with the [Lite float16 model](https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task). The model file has SHA-256 `59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a`. The runtime and model are included in the app. [Model card](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf) and [third-party notices](public/THIRD_PARTY_NOTICES.txt).
-- Photo analysis uses shoulder–elbow–wrist and hip–knee–ankle coordinates. It omits incomplete, low-visibility, very short or off-frame segments. It declines to interpret an image when no reliable joint is visible or when multiple people are detected. Detection can miss extra people. Use a photo of just one consenting person.
-- The included angle is computed in image pixels and rounded to the nearest five degrees. A difference of at least 25 degrees produces an asymmetry description. Otherwise, two angles below 145 degrees are described as bent. These are unvalidated interface heuristics. They carry no clinical significance. A 2D projection cannot measure muscle tone or explain why a limb is held in a particular way.
-- The estimator can be wrong even with high model visibility. Camera angle, clothing, supports, occlusion and limb proportions can distort estimates. Performance in infants, children and people with atypical postures or mobility aids is unestablished. Use guided questions if markers are misplaced. Never remove necessary supports or force a pose.
-- User photos and joint coordinates remain in memory during the workflow. No user photos are saved to history or sent to a server. Selecting an existing photo leaves the original in the user's library. Users must confirm permission before analysis. Use appropriate guardian consent for children.
-- Only explicit saves write summaries to the app's local storage. History has no separate password or app-level encryption. Others using the same device profile may see it. Avoid identifying information. Clearing site data, uninstalling or deleting entries may remove history permanently. Copies in the clipboard or shared elsewhere are outside Mesa's control.
+The [Android prerelease](https://github.com/Dark-0code/mesa/releases/tag/v0.1.1) includes the model and works offline. No account is required. Mesa processes photos on your device and saves only text when you choose **Save check-in**. Anyone with access to the same app or browser profile may be able to read it. Keep personal information out of public GitHub issues.
+
+The web version needs a local server or a separate HTTPS deployment. This repository does not host a live app or a native iPhone download. The Android package and web assets have been checked, but installation and camera permissions on a physical phone remain unverified.
 
 ## Run from source
 
-Use Node 24 or newer and npm. Run the following in the project folder.
+With Git, Node.js 24 or newer and npm installed, run these commands in a terminal.
 
 ```sh
+git clone https://github.com/Dark-0code/mesa.git
+cd mesa
 npm ci
 npm run dev
 ```
 
-For the offline production web app, run `npm run build` and then `npm run preview -- --host 127.0.0.1 --port 4173`. Open [the preview on this computer](http://127.0.0.1:4173). The development server does not enable the offline service worker. For a mobile browser, serve the contents of `dist/` at the root of a secure HTTPS origin. Give the service worker time to cache the model and runtime before going offline. Use the browser's install option or Add to Home Screen. No iOS native package or public hosting is included.
+Open the local address Vite prints. The [developer guide](docs/development.md) covers offline builds, Android packaging, automated tests, how the angle descriptions work and the checks still needed before real-world use.
 
-### Android build
-
-Run `npm run android`. The build script expects JDK 21 through JAVA_HOME and an Android SDK with platform 35 and Build Tools 35.0.0 through ANDROID_HOME. It also supports portable tools under `.tools/jdk/<jdk>/`, `.tools/platform/android-35/` and `.tools/tools/<build-tools>/`, which are available in the original workspace. It compiles the web app, Java and resources, packages all assets, aligns the APK, signs with a local development key and verifies the signature and asset paths. Preserve the local key in `.tools/mesa-debug.jks` if testing in-place updates. Do not use the development key for distribution.
-
-### Checks
-
-```sh
-npm test
-npm run test:ui
-npm run test:apk
-```
-
-Build the APK first. Browser tests use Playwright with Edge by default. Set BROWSER_CHANNEL to another installed Chromium channel if needed. The UI checks cover phone and tablet widths, safety prompts, offline reload, model inference, invalid images, simulated camera capture, saving, deleting and network isolation. The APK test uses tar to extract the signed package's assets and exercises them in Chromium at the same virtual origin. It does not execute the native Android wrapper.
-
-Before a pilot, test installation, runtime permissions, including denial, the gallery and camera, large fonts, device rotation, offline restarts, data deletion and assistive technologies on actual devices. Arrange clinical, accessibility, privacy and regulatory review for the intended use. Evaluate model failure rates on appropriately consented representative images. Future hardware work would begin with user-defined goals and supervised design and safety evaluation. No assistive device is bundled or controlled.
-
-[Image generation notes and prompts](docs/illustrations.md)
+[View the PDF on GitHub](output/pdf/Mesa-User-Guide.pdf) · [Third-party notices](public/THIRD_PARTY_NOTICES.txt) · [Artwork and example image](docs/illustrations.md)
