@@ -220,22 +220,18 @@ nav a[aria-current] {
   color: #514c69;
   line-height: 1.5;
 }
-.family,
-.landscape {
+.family {
   position: absolute;
-  right: 3.4%;
-  bottom: 0;
-  width: 42%;
-  max-height: 94%;
-  object-fit: contain;
-  object-position: bottom center;
-  z-index: -1;
-}
-.landscape {
-  right: 0;
-  width: 54%;
+  inset: 0 0 0 auto;
+  width: 46%;
   height: 100%;
-  max-height: none;
+  object-fit: cover;
+  object-position: 57% 43%;
+  border-radius: 28% 0 0 28% / 70% 0 0 70%;
+  box-shadow:
+    -9px 0 0 #ffffffb3,
+    -21px 0 0 #dacefa;
+  z-index: -1;
 }
 .section-line {
   display: flex;
@@ -331,7 +327,11 @@ nav a[aria-current] {
   width: 37%;
   top: 50%;
   z-index: -1;
-  transform: translateY(-50%);
+  transform: translateY(-62%) rotate(-9deg) scale(0.9);
+  filter: drop-shadow(0 7px 6px #35265820);
+}
+.form-action .action-art {
+  transform: translateY(-50%) rotate(9deg) scale(0.85);
 }
 .text-link,
 .source,
@@ -988,8 +988,7 @@ li::marker {
     line-height: 1.45;
   }
   .family {
-    width: 47%;
-    right: 0;
+    width: 43%;
   }
   .section-line {
     margin: 25px 0 14px;
@@ -1094,23 +1093,22 @@ li::marker {
     max-width: 11em;
   }
   .hero-copy {
-    width: 100%;
-    padding: 21px 0 26px 21px;
+    width: 56%;
+    padding: 22px 0 22px 20px;
   }
   .hero p {
     font-size: 0.88rem;
-    max-width: 45%;
     margin-top: 11px;
+    width: 95%;
     line-height: 1.44;
   }
   .family {
-    width: 56%;
-    right: -4%;
-  }
-  .landscape {
-    width: 65%;
-    height: 90%;
-    right: -10%;
+    width: 40%;
+    object-position: 58% 50%;
+    border-radius: 40% 0 0 40% / 60% 0 0 60%;
+    box-shadow:
+      -5px 0 0 #ffffffc4,
+      -11px 0 0 #dacefa;
   }
   .action {
     padding: 19px 20px;
@@ -1193,10 +1191,6 @@ li::marker {
   }
   .hero p {
     font-size: 0.84rem;
-    max-width: 47%;
-  }
-  .family {
-    width: 54%;
   }
   .private {
     font-size: 0.71rem;
@@ -1230,16 +1224,11 @@ li::marker {
   .private {
     max-width: 105px;
   }
-  .hero p {
-    max-width: none;
-    padding-right: 12px;
+  .hero h1 {
+    font-size: 1.31rem;
   }
   .hero-copy {
-    padding-bottom: 121px;
-  }
-  .family {
-    width: 172px;
-    right: 0;
+    padding-left: 14px;
   }
   .action .action-art {
     width: 26%;

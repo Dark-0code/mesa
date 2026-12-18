@@ -1,11 +1,26 @@
-# Mesa artwork
+# Mesa photo and icon credits
 
-Both images were created with the built-in image generation tool. The original PNGs were encoded for app delivery using Sharp. The example is synthetic and has no medical label.
+Mesa includes two photographs. Both are bundled with the app for offline use. Neither photograph implies that the people shown have cerebral palsy or endorse Mesa.
 
-## [Home illustration](../public/family.webp)
+## Home
 
-Use case: illustration-story. A single gorgeous warm editorial vector-style illustration for the hero of a contemporary cerebral palsy care app, isolated on a TRANSPARENT background. Waist-up scene: a joyful dark-skinned Black boy of about 7 with a round curly dark indigo afro, wearing a vibrant golden yellow short sleeve t-shirt on left, happily sharing a gentle HIGH FIVE with his mother on the right. Mother is a young Black woman with natural deep dark indigo curly hair in a big high puff bun, small gold hoop earring, dressed in a loose richly violet purple crewneck blouse. She leans toward him to meet his eyes, in profile, smiling warmly. The two raised palms connect clearly in the middle between their faces, fingers up. Very clear simple touching hand silhouette, natural anatomically correct arms. Just three small golden celebratory hand-drawn lines above the high five and a couple of four point white sparkles around. Style: contemporary premium flat graphic illustration with nuanced subtle paper grain shading and a few big shadow shapes, rich friendly character design, sweet simple expressive eyes, clean dark hair silhouettes and warm brown skin, rosy cheeks. No outlines, no 3d, no cartoon exaggeration. Wide LANDSCAPE 3:2 composition filling the frame from the bottom edge, with the subjects cropped ONLY along the bottom at the waist, both heads complete, a little space above the mother’s hair, and a little transparent space on left and right. At the two bottom corners include a few stylized pale lilac and periwinkle purple botanical leaves behind the characters. No other background: only the people and small decorative leaves. No scenery. No text, no logos, no frame, no typography, no writing. Designed for placement on a very pale lilac webpage.
+[Anete Lusina’s father and son photograph](https://www.pexels.com/photo/happy-black-father-looking-on-little-laughing-sun-5240498/) was taken on 23 August 2020, according to the camera information on Pexels. Mesa uses a [Pexels](https://www.pexels.com/license/) web-sized copy and frames it to fit each screen. The app never sends this decorative photograph through the pose model.
 
-## [Example image](../public/example.webp)
+![The home banner shows a father and son smiling at each other.](images/welcome.png)
 
-Use case: photorealistic-natural. Create a plain, high quality portrait 2:3 full-length studio photograph to use as a pose estimation demo in an app. One fictional Black African adult woman with short curly hair, standing comfortably facing the camera, in a plain soft teal t-shirt, dark indigo straight jeans and white trainers. Head to toe, all of both shoes in the frame, breathing space below the feet and above the head. Her arm on the viewer’s left is bent 90 degrees at the elbow with her hand near her waist and forearm parallel to the floor, across her abdomen. Her other arm on the viewer’s right hangs down relaxed a little away from her side so the elbow and hand are clearly visible. Both feet on the ground, hip width apart, knees relaxed, legs straight. No hands in pockets. Subtle friendly expression. Plain seamless light warm gray background and floor, soft natural light, beautiful dignified ordinary everyday person. No graphics, no branding, no logos or text, no other objects, no people in the background, no borders.
+## Photo analysis example
+
+[Virabhadrasana II - Warrior II Pose](https://commons.wikimedia.org/wiki/File:Virabhadrasana_II_-_Warrior_II_Pose.jpg) by **lululemon athletica**, dated 13 May 2011, via Wikimedia Commons. The photographer’s work is licensed under [Creative Commons Attribution 2.0 Generic](https://creativecommons.org/licenses/by/2.0/).
+
+Mesa includes the original JPEG. It scales the preview and draws an overlay on the results screen. The screen captures in the guides show these changes. This photograph demonstrates visible joint positions. It is not a recommendation to perform the pose.
+
+<p align="center">
+  <a href="images/sample.png"><img src="images/sample.png" width="32%" alt="A woman demonstrates Warrior II with her arms extended and one knee bent."></a>
+  <a href="images/markers.png"><img src="images/markers.png" width="32%" alt="The same photograph with the app’s joint markers and limb segments."></a>
+</p>
+
+## Interface icons
+
+The [camera](https://github.com/microsoft/fluentui-emoji/tree/main/assets/Camera) and [clipboard](https://github.com/microsoft/fluentui-emoji/tree/main/assets/Clipboard) are Microsoft Fluent Emoji icons. Copyright Microsoft Corporation. The MIT licence is included with the [third-party notices](../public/THIRD_PARTY_NOTICES.txt). The navigation and other interface controls use Lucide icons.
+
+[README](../README.md) · [Illustrated walkthrough](guide.md)

@@ -290,6 +290,31 @@ export function Help() {
         app in your browser’s menu. External reading links need internet access.
       </p>
       <section className="sources">
+        <h2>Photo credits</h2>
+        <p>
+          These photographs illustrate family life and a yoga pose. They do not imply a diagnosis or
+          an endorsement of Mesa.
+        </p>
+        <Source
+          source={[
+            'Home · Anete Lusina on Pexels',
+            'https://www.pexels.com/photo/happy-black-father-looking-on-little-laughing-sun-5240498/',
+          ]}
+        />
+        <Source
+          source={[
+            'Warrior II · lululemon athletica',
+            'https://commons.wikimedia.org/wiki/File:Virabhadrasana_II_-_Warrior_II_Pose.jpg',
+          ]}
+        />
+        <Source
+          source={[
+            'Warrior II licence · CC BY 2.0',
+            'https://creativecommons.org/licenses/by/2.0/',
+          ]}
+        />
+      </section>
+      <section className="sources">
         <h2>Sources and technology</h2>
         {Object.values(sources).map((source) => (
           <Source key={source[0]} source={source} />

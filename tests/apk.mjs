@@ -18,7 +18,7 @@ const types = {
   '.css': 'text/css',
   '.woff2': 'font/woff2',
   '.png': 'image/png',
-  '.webp': 'image/webp',
+  '.jpg': 'image/jpeg',
   '.svg': 'image/svg+xml',
   '.wasm': 'application/wasm',
   '.task': 'application/octet-stream',
@@ -26,7 +26,7 @@ const types = {
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || 'msedge' })
 try {
   const page = await browser.newPage({
-    viewport: { width: 390, height: 844 },
+    viewport: { width: 390, height: 820 },
     hasTouch: true,
     isMobile: true,
   })
@@ -44,17 +44,26 @@ try {
       contentType: types[extname(asset)] || 'application/octet-stream',
     })
   })
+  await page.clock.setFixedTime(new Date('2026-12-18T09:15:00Z'))
   await page.goto(origin + '/index.html')
+  await page.getByRole('link', { name: 'Mesa home' }).waitFor()
   await page.evaluate(() => document.fonts.ready)
+  await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode())))
+  assert.equal(await page.locator('.family').getAttribute('src'), '/father-and-son.jpg')
+  assert.ok(!existsSync(join(dir, 'assets', 'family.webp')))
+  assert.ok(!existsSync(join(dir, 'assets', 'example.webp')))
   await page.screenshot({ path: 'docs/mesa-mobile.png' })
   await page.getByText('Photo analysis').click()
   await page.getByText('Try an example photo').click()
   await page.getByText('Analyse photo').click()
-  await page.getByText('One elbow looks more bent').first().waitFor()
+  await page.getByText('One knee looks more bent').first().waitFor()
+  assert.equal(await page.locator('.photo-preview svg circle').count(), 12)
+  await page.setViewportSize({ width: 390, height: 772 })
+  await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: 'docs/mesa-photo.png' })
   const details = await page.locator('dl').innerText()
   assert.match(details, /left of the photo looks more bent/)
-  assert.match(details, /Knee angles look similar/)
+  assert.match(details, /Elbow angles look similar/)
   assert.deepEqual(errors, [])
   console.log(
     'PASS: APK assets boot and run pose inference in a mobile browser viewport without the network',

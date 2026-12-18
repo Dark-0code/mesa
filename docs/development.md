@@ -14,7 +14,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Confirm that **Photo analysis → Try an example photo → Analyse photo** produces joint markers. Use the generated example for testing and screenshots. Stop the server with Ctrl+C.
+Open the local URL printed by Vite. Confirm that **Photo analysis → Try an example photo → Analyse photo** produces joint markers. Use the bundled yoga photo for testing and screenshots. Stop the server with Ctrl+C.
 
 ![The Mesa home page shows a parent and child and the heading Understand posture and movement.](images/welcome.png)
 
@@ -78,11 +78,11 @@ npm run test:apk
 | `npm run test:ui` | Production preview on port 4181, responsive widths, offline reload, emergency messaging, real model inference, consent, simulated camera, local storage, deletion and network requests. |
 | `npm run test:apk` | Extracts APK assets with `tar`, runs them at the Android virtual origin in Chromium and checks the example. It also refreshes the home and result screenshots under `docs/`. |
 
-**Physical device checks still matter.** The browser harness does not run Android permission callbacks. On a test device, verify installation, camera allow and deny, file selection, cancellation, rotation, enlarged text, screen reader navigation, offline restart, save and deletion. Use synthetic examples only. Verify that a photo does not appear in History. Clinical, privacy, regulatory and accessibility review would be needed before a pilot with real participants.
+**Physical device checks still matter.** The browser harness does not run Android permission callbacks. On a test device, verify installation, camera allow and deny, file selection, cancellation, rotation, enlarged text, screen reader navigation, offline restart, save and deletion. Use the bundled demonstration photo and fictional check-in notes. Verify that a photo does not appear in History. Clinical, privacy, regulatory and accessibility review would be needed before a pilot with real participants.
 
 ### Refresh the illustrated walkthrough
 
-After `npm run build`, run `node docs/capture.mjs`. This uses a fresh Playwright browser context on port 4192 and disconnects it from the network after the app is cached. It exercises the sample, upload, recovery, questionnaire and deletion paths with synthetic data. Review the updated screenshots in `docs/images/` before committing. The release QR code and downloadable PDF are separate assets. Check their links and version whenever publishing another release.
+After `npm run build`, run `node docs/capture.mjs`. This uses a fresh Playwright browser context on port 4192 and disconnects it from the network after the app is cached. It exercises the sample, upload, recovery, questionnaire and deletion paths with the licensed yoga photo and fictional notes. Review the updated screenshots in `docs/images/` before committing. The release QR code and downloadable PDF are separate assets. Check their links and version whenever publishing another release.
 
 ## How a check-in works
 
@@ -108,4 +108,4 @@ Mesa uses [MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solut
 
 These thresholds control wording only. They have no established clinical significance. A 2D image cannot measure muscle tone, diagnose cerebral palsy or determine the timing of an injury. Performance in infants, children and people with atypical postures or mobility aids is unestablished. Review the [model card](https://storage.googleapis.com/mediapipe-assets/Model%20Card%20BlazePose%20GHUM%203D.pdf) for additional limitations.
 
-[Third-party notices](../public/THIRD_PARTY_NOTICES.txt) · [Artwork and image prompts](illustrations.md) · [Back to the README](../README.md)
+[Third-party notices](../public/THIRD_PARTY_NOTICES.txt) · [Photo and icon credits](illustrations.md) · [Back to the README](../README.md)

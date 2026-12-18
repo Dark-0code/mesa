@@ -59,34 +59,11 @@ function Home() {
           </h1>
           <p>Explore signs of cerebral palsy and record what you notice for your care team.</p>
         </div>
-        <svg
-          viewBox="0 0 600 330"
-          preserveAspectRatio="none"
-          className="landscape"
-          aria-hidden="true"
-        >
-          <path
-            fill="#ded3fa"
-            d="M0 330c92-54 26-155 134-178 97-21 76-98 180-124C464-12 530 137 600 94v236"
-          />
-          <path fill="#cec1f6" d="M53 330c140-216 257 10 369-68C552 172 548 133 600 127v203" />
-          <path
-            d="M50 243c-16-54 46-105 95-113 89-14 77-97 182-116"
-            fill="none"
-            stroke="#fff"
-            opacity=".78"
-            strokeWidth="2.3"
-            strokeDasharray="6 9"
-            strokeLinecap="round"
-          />
-          <path
-            fill="#fff"
-            d="M131 40q2 17 17 19-15 1-17 19-2-18-17-19 15-2 17-19M543 123q2 13 12 14-10 2-12 15-1-13-12-15 11-1 12-14"
-          />
-          <circle fill="#ffbb47" cx="69" cy="128" r="5" />
-          <circle fill="#ad93f2" cx="571" cy="61" r="6" />
-        </svg>
-        <img src="/family.webp" className="family" alt="A mother and child sharing a high five" />
+        <img
+          src="/father-and-son.jpg"
+          className="family"
+          alt="A father and son smiling at each other outdoors"
+        />
       </section>
       <section>
         <div className="section-line">

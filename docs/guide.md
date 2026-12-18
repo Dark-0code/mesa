@@ -1,6 +1,6 @@
 # Using Mesa
 
-[Back to the README](../README.md) · [Installation help](install.md) · [Save the PDF for offline use](https://github.com/Dark-0code/mesa/releases/download/v0.1.1/Mesa-User-Guide.pdf)
+[Back to the README](../README.md) · [Installation help](install.md) · [Save the PDF for offline use](https://github.com/Dark-0code/mesa/releases/download/v0.1.2/Mesa-User-Guide.pdf)
 
 Use a **photo** for a single moment. Choose **guided questions** for a pattern you have noticed across days or activities. You can use either one on its own.
 
@@ -13,22 +13,24 @@ Use a **photo** for a single moment. Choose **guided questions** for a pattern y
 
 ## Try the example
 
-Open **Home → Photo analysis → Try an example photo**. Check the preview and tap **Analyse photo**. The adult in this image is AI-generated. You can practise without using anyone’s personal photo. Tap any screenshot in this guide to enlarge it.
+Open **Home → Photo analysis → Try an example photo**. Check the preview and tap **Analyse photo**. This photograph shows an adult demonstrating a yoga pose. You can practise without providing a personal photo or copying the pose. Tap any screenshot in this guide to enlarge it.
 
 <p align="center">
   <a href="images/photo-start.png"><img src="images/photo-start.png" width="31%" alt="Step 1. Select Try an example photo below Choose photo."></a>
   <a href="images/sample.png"><img src="images/sample.png" width="31%" alt="Step 2. The example preview has a purple Analyse photo button below the picture."></a>
-  <a href="images/markers.png"><img src="images/markers.png" width="31%" alt="Step 3. The result says One elbow looks more bent. The model draws lines along the arms and legs."></a>
+  <a href="images/markers.png"><img src="images/markers.png" width="31%" alt="Step 3. The result says One knee looks more bent. The model draws lines along the arms and legs."></a>
 </p>
+
+[Warrior II photo](https://commons.wikimedia.org/wiki/File:Virabhadrasana_II_-_Warrior_II_Pose.jpg) by lululemon athletica, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Mesa adds the joint markers to the result.
 
 ### Read the result
 
 1. **Check the dots first.** Yellow dots should sit on elbows and knees. White dots mark the shoulders, wrists, hips and ankles. If they do not line up, ignore the reading and tap **New photo**.
-2. **Read from your viewpoint.** The elbow on the left of the example photo appears more bent. A selfie may be mirrored. The left of the image is not necessarily the person’s left.
+2. **Read from your viewpoint.** The knee on the left of the example photo appears more bent. A selfie may be mirrored. The left of the image is not necessarily the person’s left.
 3. **Scroll to Elbows and Knees.** A straight line in the picture measures 180°. Smaller angles look more bent. The numbers are estimates in a flat image and change with camera position. They are not a severity scale.
 
 <p align="center">
-  <a href="images/angles.png"><img src="images/angles.png" width="340" alt="The sample shows elbow angles of about 70 and 180 degrees and knee angles of about 180 and 175 degrees."></a>
+  <a href="images/angles.png"><img src="images/angles.png" width="340" alt="The sample shows elbow angles of about 180 and 170 degrees and knee angles of about 120 and 165 degrees."></a>
 </p>
 
 The example has no **Save check-in** or **Copy summary** buttons. For a check-in you can save, use your own photo with permission or answer the questions.
@@ -43,7 +45,7 @@ The example has no **Save check-in** or **Copy summary** buttons. For a check-in
 
 <p align="center">
   <a href="images/permission.png"><img src="images/permission.png" width="240" alt="The photo preview shows the permission checkbox above Analyse photo and Discard photo."></a><br>
-  <em>To demonstrate the permission step, we selected the generated example from the photo library.</em>
+  <em>To demonstrate the permission step, we selected the same yoga photograph from the photo library.</em>
 </p>
 
 If Mesa cannot find a clear pose, try [these fixes](install.md#troubleshooting) or switch to questions. Hidden joints, camera angle and mobility aids can affect estimates. A photo cannot show how a movement changes over time.

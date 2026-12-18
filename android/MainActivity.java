@@ -34,7 +34,7 @@ public final class MainActivity extends Activity {
         if (path.endsWith(".txt")) return "text/plain";
         if (path.endsWith(".wasm")) return "application/wasm";
         if (path.endsWith(".woff2")) return "font/woff2";
-        if (path.endsWith(".webp")) return "image/webp";
+        if (path.endsWith(".jpg")) return "image/jpeg";
         if (path.endsWith(".png")) return "image/png";
         if (path.endsWith(".svg")) return "image/svg+xml";
         if (path.endsWith(".webmanifest")) return "application/manifest+json";

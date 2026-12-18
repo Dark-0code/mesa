@@ -133,7 +133,7 @@ function Frame({ photo, analysis }: { photo: Preview; analysis?: Analysis }) {
           src={photo.src}
           alt={
             photo.example
-              ? 'Generated example of a woman with one elbow bent'
+              ? 'A woman demonstrating Warrior II with arms extended and one knee bent'
               : 'Photo for posture observation'
           }
         />
@@ -217,7 +217,7 @@ export function Photo({ storage }: { storage: Storage }) {
     }
     const id = ++seq.current
     setBusy(true)
-    const src = file === 'example' ? '/example.webp' : URL.createObjectURL(file)
+    const src = file === 'example' ? '/warrior-ii.jpg' : URL.createObjectURL(file)
     try {
       const img = new Image()
       img.src = src
@@ -304,7 +304,7 @@ export function Photo({ storage }: { storage: Storage }) {
           <h1>{photo.example ? 'Try an example' : 'Check your photo'}</h1>
           <p>
             {photo.example
-              ? 'This generated image lets you test the same model used on your own photos.'
+              ? 'This photo shows a yoga pose. You can try the analysis without copying the pose.'
               : 'Is just one person visible? Choose a different photo if any key joints are hidden.'}
           </p>
         </div>

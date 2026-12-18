@@ -1,4 +1,4 @@
-// Run from the project root after npm run build. Only synthetic examples are used.
+// Run from the project root after npm run build. Uses a credited yoga photograph and fictional questionnaire answers.
 import { mkdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
@@ -49,7 +49,7 @@ try {
   await wait('Analyse photo')
   await screen('sample', 1020)
   await press('Analyse photo')
-  await wait('One elbow looks more bent')
+  await wait('One knee looks more bent')
   await page.evaluate(() => window.scrollTo(0, 0))
   // The pinned tab bar should sit below the illustrated section.
   await page.screenshot({
@@ -64,7 +64,7 @@ try {
   await page.locator('.readings').evaluate((el) => el.scrollIntoView({ block: 'center' }))
   await page.locator('.readings').screenshot(image('angles'))
   await press('New photo')
-  await page.getByLabel('Photo library').setInputFiles('public/example.webp')
+  await page.getByLabel('Photo library').setInputFiles('public/warrior-ii.jpg')
   await page.getByRole('checkbox').check()
   await screen('permission', 1090)
   await press('Discard photo')
@@ -121,7 +121,7 @@ try {
   const stop = Math.floor((await page.locator('article h2').nth(1).boundingBox()).y)
   await screen('devices', stop + 61)
   assert.deepEqual(errors, [])
-  console.log('Captured the offline app with synthetic data in ' + out)
+  console.log('Captured the offline app with a licensed photograph and fictional notes in ' + out)
 } finally {
   await browser?.close()
   await server.close()

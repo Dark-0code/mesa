@@ -140,7 +140,10 @@ export function Report({
       {sample ? (
         <div className="callout">
           <strong>Example only</strong>
-          <p>This is an AI-generated photo. Example results stay out of your history.</p>
+          <p>
+            This photo demonstrates a yoga pose. It does not imply a diagnosis. Example results stay
+            out of your history.
+          </p>
         </div>
       ) : (
         <>
